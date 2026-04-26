@@ -1,0 +1,227 @@
+<% layout("layouts/boilerplate") %>
+
+<!-- ═══════ HERO SECTION ═══════ -->
+<section class="hero" id="heroSection">
+  <div class="hero-bg-pattern"></div>
+  <div class="container hero-content">
+    <div class="hero-text">
+      <div class="badge-authorized" id="authorizedBadge">
+        <i class="fas fa-certificate"></i>
+        <span>Authorized Bikaji Distributor</span>
+      </div>
+      <h2 class="hero-title">
+        Trusted <span class="text-gradient">Bikaji Distributor</span>
+        <br />in Your City
+      </h2>
+      <p class="hero-subtitle">
+        Premium quality Namkeen, Sweets, Snacks & Gift Packs — delivered fresh to retailers
+        and customers across the region.
+      </p>
+      <div class="hero-cta">
+        <a href="/products" class="btn btn-primary btn-lg" id="heroCatalogBtn">
+          <i class="fas fa-box-open"></i> View Products
+        </a>
+        <a href="/inquiry" class="btn btn-secondary btn-lg" id="heroInquiryBtn">
+          <i class="fas fa-file-alt"></i> Bulk Order Inquiry
+        </a>
+      </div>
+      <div class="hero-stats-inline">
+        <div class="stat-pill"><i class="fas fa-truck"></i> Fast Delivery</div>
+        <div class="stat-pill"><i class="fas fa-shield-alt"></i> 100% Authentic</div>
+        <div class="stat-pill"><i class="fas fa-store"></i> Bulk Pricing</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-image-wrapper">
+        <div class="hero-glow"></div>
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=1200&auto=format&fit=crop" alt="Bikaji Products Collection" class="hero-img" loading="eager" />
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,30 1440,60 L1440,120 L0,120 Z" fill="#ffffff"></path>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════ TRUST SECTION ═══════ -->
+<section class="trust-section" id="trustSection">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-card" data-aos="fade-up">
+        <div class="trust-icon">
+          <i class="fas fa-calendar-check"></i>
+        </div>
+        <h3 class="trust-number" data-count="15">0</h3>
+        <p>Years of Experience</p>
+      </div>
+      <div class="trust-card" data-aos="fade-up" data-delay="100">
+        <div class="trust-icon">
+          <i class="fas fa-store"></i>
+        </div>
+        <h3 class="trust-number" data-count="500">0</h3>
+        <p>Retailers Served</p>
+      </div>
+      <div class="trust-card" data-aos="fade-up" data-delay="200">
+        <div class="trust-icon">
+          <i class="fas fa-box-open"></i>
+        </div>
+        <h3 class="trust-number" data-count="1000">0</h3>
+        <p>Products Delivered Daily</p>
+      </div>
+      <div class="trust-card" data-aos="fade-up" data-delay="300">
+        <div class="trust-icon">
+          <i class="fas fa-truck"></i>
+        </div>
+        <h3 class="trust-number" data-count="24">0</h3>
+        <p>Hour Delivery</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FEATURED PRODUCTS ═══════ -->
+<section class="section featured-section" id="featuredProducts">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-star"></i> Best Sellers</span>
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-subtitle">Our most popular Bikaji products loved by retailers and customers</p>
+    </div>
+
+    <% if (featuredProducts && featuredProducts.length > 0) { %>
+      <div class="products-carousel" id="featuredCarousel">
+        <div class="carousel-track">
+          <% featuredProducts.forEach(product => { %>
+            <div class="product-card">
+              <div class="product-image-wrapper">
+                <img src="<%= product.image %>" alt="<%= product.name %>" loading="lazy" class="product-image" />
+                <div class="product-badge"><%= product.category %></div>
+              </div>
+              <div class="product-info">
+                <h3 class="product-name"><%= product.name %></h3>
+                <p class="product-sizes">
+                  <i class="fas fa-box"></i>
+                  <%= product.packSizes.join(" | ") %>
+                </p>
+                <div class="product-actions">
+                  <a href="/products/<%= product.slug %>" class="btn btn-outline btn-sm">View Details</a>
+                  <a href="/inquiry?product=<%= product._id %>" class="btn btn-primary btn-sm">Enquire</a>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+        <button class="carousel-btn carousel-prev" id="carouselPrev"><i class="fas fa-chevron-left"></i></button>
+        <button class="carousel-btn carousel-next" id="carouselNext"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <i class="fas fa-box-open"></i>
+        <p>Products coming soon! Check back later.</p>
+      </div>
+    <% } %>
+
+    <div class="section-cta">
+      <a href="/products" class="btn btn-primary btn-lg">
+        View All Products <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CATEGORIES SECTION ═══════ -->
+<section class="section categories-section" id="categoriesSection">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-th-large"></i> Browse By Category</span>
+      <h2 class="section-title">Product Categories</h2>
+      <p class="section-subtitle">Explore our wide range of authentic Bikaji products</p>
+    </div>
+
+    <div class="categories-grid">
+      <a href="/products?category=Namkeen" class="category-card" id="catNamkeen">
+        <div class="category-icon"><i class="fas fa-seedling"></i></div>
+        <h3>Namkeen</h3>
+        <p>Bhujia, Mixture, Aloo Bhujia & more</p>
+        <span class="category-count"><%= categoryCounts['Namkeen'] || 0 %> Products</span>
+      </a>
+      <a href="/products?category=Sweets" class="category-card" id="catSweets">
+        <div class="category-icon"><i class="fas fa-candy-cane"></i></div>
+        <h3>Sweets</h3>
+        <p>Rasgulla, Soan Papdi, Gulab Jamun & more</p>
+        <span class="category-count"><%= categoryCounts['Sweets'] || 0 %> Products</span>
+      </a>
+      <a href="/products?category=Snacks" class="category-card" id="catSnacks">
+        <div class="category-icon"><i class="fas fa-cookie-bite"></i></div>
+        <h3>Snacks</h3>
+        <p>Chips, Crackers, Mathri & more</p>
+        <span class="category-count"><%= categoryCounts['Snacks'] || 0 %> Products</span>
+      </a>
+      <a href="/products?category=Gift Packs" class="category-card" id="catGiftPacks">
+        <div class="category-icon"><i class="fas fa-gift"></i></div>
+        <h3>Gift Packs</h3>
+        <p>Festival specials & combo packs</p>
+        <span class="category-count"><%= categoryCounts['Gift Packs'] || 0 %> Products</span>
+      </a>
+      <a href="/products?category=Papad" class="category-card" id="catPapad">
+        <div class="category-icon"><i class="fas fa-circle"></i></div>
+        <h3>Papad</h3>
+        <p>Moong, Urad & flavored papads</p>
+        <span class="category-count"><%= categoryCounts['Papad'] || 0 %> Products</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ WHY CHOOSE US ═══════ -->
+<section class="section why-section" id="whyChooseUs">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-award"></i> Why Geeta Traders</span>
+      <h2 class="section-title">Why Choose Us?</h2>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-certificate"></i></div>
+        <h3>100% Authorized</h3>
+        <p>We are an officially authorized distributor of Bikaji Foods International Ltd.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-truck-fast"></i></div>
+        <h3>Fast Delivery</h3>
+        <p>Quick and reliable delivery across the region with fresh stock guarantee.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-tags"></i></div>
+        <h3>Best Prices</h3>
+        <p>Competitive wholesale and retail pricing for all Bikaji products.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-headset"></i></div>
+        <h3>Dedicated Support</h3>
+        <p>Personal account manager for all your distribution and ordering needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA SECTION ═══════ -->
+<section class="cta-section" id="ctaSection">
+  <div class="container">
+    <div class="cta-content">
+      <h2>Ready to Stock Bikaji Products?</h2>
+      <p>Get the best wholesale prices and reliable supply for your store.</p>
+      <div class="cta-buttons">
+        <a href="/inquiry" class="btn btn-white btn-lg">
+          <i class="fas fa-file-alt"></i> Send Bulk Inquiry
+        </a>
+        <a href="https://wa.me/<%= whatsappNumber %>?text=Hi%2C%20I%20want%20to%20order%20Bikaji%20products" class="btn btn-outline-white btn-lg" target="_blank">
+          <i class="fab fa-whatsapp"></i> WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

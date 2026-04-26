@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+      <div class="logo-icon"><span>G</span></div>
+      <div><h3>Geeta Traders</h3><span>Admin Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/admin/dashboard" class="sidebar-link"><i class="fas fa-chart-line"></i> Dashboard</a>
+      <a href="/admin/products" class="sidebar-link"><i class="fas fa-box-open"></i> Products</a>
+      <a href="/admin/products/new" class="sidebar-link active"><i class="fas fa-plus-circle"></i> Add Product</a>
+      <a href="/admin/inquiries" class="sidebar-link"><i class="fas fa-envelope"></i> Inquiries</a>
+      <a href="/" class="sidebar-link" target="_blank"><i class="fas fa-globe"></i> View Website</a>
+      <a href="/admin/logout" class="sidebar-link logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+      <h2>Add New Product</h2>
+    </header>
+
+    <% if (typeof error !== 'undefined' && error.length) { %>
+      <div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> <%= error %></div>
+    <% } %>
+
+    <div class="form-card admin-form-card">
+      <form action="/admin/products" method="POST" enctype="multipart/form-data" class="admin-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Product Name *</label>
+            <input type="text" name="name" required placeholder="e.g., Bikaji Bhujia" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select name="category" required class="form-input">
+              <option value="">Select Category</option>
+              <option value="Namkeen">Namkeen</option>
+              <option value="Sweets">Sweets</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Gift Packs">Gift Packs</option>
+              <option value="Papad">Papad</option>
+              <option value="Beverages">Beverages</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea name="description" rows="3" placeholder="Product description..." class="form-input"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Pack Sizes (comma separated)</label>
+            <input type="text" name="packSizes" placeholder="200g, 400g, 1kg" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Sort Order</label>
+            <input type="number" name="sortOrder" value="0" class="form-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Product Image</label>
+          <input type="file" name="image" accept="image/*" class="form-input file-input" />
+        </div>
+        <div class="form-row checkbox-row">
+          <label class="checkbox-label">
+            <input type="checkbox" name="featured" /> Featured Product
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="available" checked /> Available
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-plus"></i> Add Product</button>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+      document.getElementById('adminSidebar').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
